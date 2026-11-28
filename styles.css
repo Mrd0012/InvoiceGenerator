@@ -1,0 +1,489 @@
+/* =========================================
+   1. CSS Variables & Base Reset
+   ========================================= */
+:root {
+  --bg-app: #f3f4f6;
+  --bg-sheet: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --border-color: #e5e7eb;
+  --accent-color: #2563eb;
+  --accent-hover: #1d4ed8;
+  --danger-color: #ef4444;
+  --danger-hover: #dc2626;
+  --focus-ring: rgba(37, 99, 235, 0.2);
+  --shadow-sheet: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  line-height: 1.5;
+  padding: 2rem 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   2. Top Toolbar (Screen Only)
+   ========================================= */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-sheet);
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.5rem;
+}
+
+.toolbar-brand h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.toolbar-brand span {
+  color: var(--accent-color);
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.currency-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.currency-control select {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: #f9fafb;
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: #f3f4f6;
+  color: var(--text-primary);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px dashed var(--accent-color);
+  color: var(--accent-color);
+  margin-top: 0.75rem;
+}
+
+.btn-outline:hover {
+  background-color: rgba(37, 99, 235, 0.05);
+}
+
+/* =========================================
+   3. Invoice Sheet & Inputs
+   ========================================= */
+.invoice-sheet {
+  background-color: var(--bg-sheet);
+  padding: 3rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow-sheet);
+}
+
+.section-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.editable-input,
+.editable-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background-color: #f9fafb;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 0.45rem 0.65rem;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.editable-input:focus,
+.editable-textarea:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.editable-textarea {
+  resize: vertical;
+  margin-top: 0.4rem;
+}
+
+/* Header Layout */
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.business-details {
+  flex: 1;
+  max-width: 380px;
+}
+
+.title-input {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.invoice-meta {
+  text-align: right;
+  min-width: 250px;
+}
+
+.invoice-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: auto 150px;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.meta-grid label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.right-align {
+  text-align: right;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 2rem 0;
+}
+
+/* Client Section */
+.client-section {
+  margin-bottom: 2rem;
+}
+
+.client-details {
+  max-width: 380px;
+}
+
+.bill-to-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.client-name-input {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* =========================================
+   4. Dynamic Line Items Table
+   ========================================= */
+.items-section {
+  margin-bottom: 2rem;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.items-table th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  background-color: #f9fafb;
+  padding: 0.75rem 0.65rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.items-table th.col-qty,
+.items-table th.col-price,
+.items-table th.col-total {
+  text-align: right;
+}
+
+.items-table td {
+  padding: 0.6rem 0.4rem;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.col-desc { width: 46%; }
+.col-qty { width: 13%; }
+.col-price { width: 18%; }
+.col-total { width: 18%; }
+.col-action { width: 5%; text-align: center; }
+
+.item-qty,
+.item-price {
+  text-align: right;
+}
+
+.line-total {
+  display: block;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding-right: 0.5rem;
+}
+
+.btn-remove {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.btn-remove:hover {
+  color: var(--danger-color);
+  background-color: #fee2e2;
+}
+
+/* =========================================
+   5. Totals & Footer
+   ========================================= */
+.invoice-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+
+.notes-section {
+  flex: 1;
+  max-width: 400px;
+}
+
+.notes-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.totals-section {
+  width: 300px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.vat-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vat-input {
+  width: 72px;
+  text-align: right;
+  padding: 0.3rem 0.5rem;
+}
+
+.grand-total {
+  border-top: 2px solid var(--text-primary);
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 700px) {
+  .invoice-sheet {
+    padding: 1.5rem;
+  }
+  .invoice-header,
+  .invoice-footer {
+    flex-direction: column;
+  }
+  .invoice-meta {
+    text-align: left;
+    width: 100%;
+  }
+  .meta-grid {
+    grid-template-columns: 110px 1fr;
+  }
+  .right-align {
+    text-align: left;
+  }
+  .totals-section {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   6. Print Stylesheet (@media print)
+   ========================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    color: #000000 !important;
+  }
+
+  .app-container {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  /* Hide all UI buttons, controls, and non-printable elements */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Remove paper card shadow and borders for crisp print */
+  .invoice-sheet {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Strip input boxes so they render like clean typeset document text */
+  .editable-input,
+  .editable-textarea {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    resize: none !important;
+    color: #000000 !important;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  /* Hide placeholders on empty fields when printing */
+  .editable-input::placeholder,
+  .editable-textarea::placeholder {
+    color: transparent !important;
+  }
+
+  /* Clean date picker icons in WebKit/Blink */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    display: none !important;
+  }
+
+  /* Hide number input spinner arrows */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .items-table th {
+    background-color: #f3f4f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .items-table td {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .vat-input {
+    width: 45px;
+  }
+}
