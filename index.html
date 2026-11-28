@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Control Bar (Hidden on Print) -->
+    <header class="toolbar no-print">
+      <div class="toolbar-brand">
+        <h1>Invoice<span>Forge</span></h1>
+      </div>
+      <div class="toolbar-actions">
+        <div class="currency-control">
+          <label for="currencySelector">Currency</label>
+          <select id="currencySelector" aria-label="Select Currency">
+            <option value="NGN">NGN (₦)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+        <button type="button" id="resetBtn" class="btn btn-secondary">Clear / Reset</button>
+        <button type="button" id="printBtn" class="btn btn-primary">Download / Print Invoice</button>
+      </div>
+    </header>
+
+    <!-- Main Printable Invoice Sheet -->
+    <main class="invoice-sheet" id="invoiceSheet">
+      <!-- Invoice Header -->
+      <section class="invoice-header">
+        <div class="business-details">
+          <h2 class="section-label no-print">Your Business Details</h2>
+          <input
+            type="text"
+            id="businessName"
+            class="editable-input title-input"
+            placeholder="Your Business / Company Name"
+          />
+          <textarea
+            id="businessAddress"
+            class="editable-textarea"
+            rows="3"
+            placeholder="Business Address, City, State&#10;Email Address&#10;Phone Number / Tax ID"
+          ></textarea>
+        </div>
+
+        <div class="invoice-meta">
+          <h1 class="invoice-title">INVOICE</h1>
+          <div class="meta-grid">
+            <label for="invoiceNumber">Invoice #</label>
+            <input type="text" id="invoiceNumber" class="editable-input right-align" placeholder="INV-001" />
+
+            <label for="invoiceDate">Issue Date</label>
+            <input type="date" id="invoiceDate" class="editable-input right-align" />
+
+            <label for="dueDate">Due Date</label>
+            <input type="date" id="dueDate" class="editable-input right-align" />
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- Client Billing Details -->
+      <section class="client-section">
+        <div class="client-details">
+          <h3 class="bill-to-label">BILL TO</h3>
+          <input
+            type="text"
+            id="clientName"
+            class="editable-input client-name-input"
+            placeholder="Client Name or Company"
+          />
+          <textarea
+            id="clientAddress"
+            class="editable-textarea"
+            rows="3"
+            placeholder="Client Billing Address&#10;Client Email&#10;Client Phone"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Dynamic Line Items Table -->
+      <section class="items-section">
+        <table class="items-table" id="itemsTable">
+          <thead>
+            <tr>
+              <th class="col-desc">Description</th>
+              <th class="col-qty">Qty</th>
+              <th class="col-price">Unit Price</th>
+              <th class="col-total">Line Total</th>
+              <th class="col-action no-print"></th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody">
+            <!-- Dynamic rows injected by script.js -->
+          </tbody>
+        </table>
+
+        <button type="button" id="addRowBtn" class="btn btn-outline no-print">
+          + Add Line Item
+        </button>
+      </section>
+
+      <!-- Totals & Notes Section -->
+      <section class="invoice-footer">
+        <div class="notes-section">
+          <label for="invoiceNotes" class="notes-label">Payment Instructions / Notes</label>
+          <textarea
+            id="invoiceNotes"
+            class="editable-textarea"
+            rows="4"
+            placeholder="Bank Name: ...&#10;Account Number: ...&#10;Thank you for your business!"
+          ></textarea>
+        </div>
+
+        <div class="totals-section">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="subtotalDisplay">₦0.00</span>
+          </div>
+
+          <div class="total-row vat-row">
+            <div class="vat-input-group">
+              <label for="vatRate">VAT (%)</label>
+              <input
+                type="number"
+                id="vatRate"
+                class="editable-input vat-input"
+                min="0"
+                max="100"
+                step="0.1"
+                value="0"
+              />
+            </div>
+            <span id="vatAmountDisplay">₦0.00</span>
+          </div>
+
+          <div class="total-row grand-total">
+            <span>Grand Total</span>
+            <span id="grandTotalDisplay">₦0.00</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
